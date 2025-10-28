@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Neeraj Karil — Portfolio</title>
+  <meta name="description" content="Neeraj Karil — Web Developer & Student. Modern, dark portfolio with glowing gradients and smooth animations." />
+
+  <style>
+    /* Reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(88,69,255,0.12), transparent),
+                  radial-gradient(900px 450px at 90% 90%, rgba(0,238,255,0.06), transparent),
+                  #05060a;
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+      padding:32px;
+    }
+
+    /* Page layout */
+    .container{max-width:1100px;margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font-weight:700;
+      background:linear-gradient(135deg,#7c3aed 0%, #06b6d4 100%);
+      box-shadow:0 6px 24px rgba(124,58,237,0.18), 0 2px 8px rgba(6,182,212,0.08);
+      transform:translateZ(0);
+    }
+    .logo span{font-family:monospace;color:#041025}
+    nav a{color:rgba(230,238,248,0.78);text-decoration:none;margin-left:20px;font-weight:600}
+    nav a:hover{color:white}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:28px;padding:42px 0;align-items:center}
+    .hero-left h1{font-size:40px;margin-bottom:8px;letter-spacing:-0.4px}
+    .accent{background:linear-gradient(90deg,#8b5cf6,#06b6d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .tagline{color:rgba(230,238,248,0.72);margin-bottom:18px}
+    .hero-cta{display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);cursor:pointer;font-weight:700}
+    .btn-primary{background:linear-gradient(90deg,#7c3aed,#06b6d4);box-shadow:0 8px 30px rgba(7,89,133,0.12);color:#041025}
+    .btn-ghost{background:transparent;color:rgba(230,238,248,0.92)}
+
+    /* Card on right */
+    .profile-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:16px;padding:20px;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.04)}
+    .avatar{width:76px;height:76px;border-radius:14px;overflow:hidden;display:inline-block}
+    .avatar img{width:100%;height:100%;object-fit:cover}
+    .role{color:rgba(230,238,248,0.72);font-size:13px}
+    .metrics{display:flex;gap:12px;margin-top:12px}
+    .metric{padding:10px;background:rgba(255,255,255,0.01);border-radius:10px;min-width:82px;text-align:center}
+
+    /* Projects */
+    section.projects{margin:40px 0}
+    .section-title{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+    .card-project{border-radius:12px;padding:14px;background:linear-gradient(180deg,rgba(255,255,255,0.012),rgba(255,255,255,0.008));border:1px solid rgba(255,255,255,0.03);overflow:hidden;position:relative}
+    .card-project h3{font-size:16px;margin-bottom:6px}
+    .card-project p{color:rgba(230,238,248,0.64);font-size:13px}
+    .card-tag{position:absolute;right:12px;top:12px;padding:6px 10px;border-radius:999px;font-weight:700;font-size:12px;background:linear-gradient(90deg,#06b6d4,#7c3aed);color:#041025}
+    .card-hover{transition:transform .36s ease, box-shadow .36s ease}
+    .card-project:hover{transform:translateY(-6px);box-shadow:0 14px 40px rgba(7,89,133,0.12)}
+
+    /* About & Contact */
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .about p{color:rgba(230,238,248,0.72)}
+    form.contact{display:flex;flex-direction:column;gap:10px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px;border-radius:10px;color:inherit}
+    textarea{min-height:120px}
+
+    /* Footer */
+    footer{padding:26px 0;color:rgba(230,238,248,0.6);font-size:14px}
+
+    /* Micro animations */
+    .neon{position:relative}
+    .neon::after{content:'';position:absolute;left:-30%;right:-30%;top:-30%;bottom:-30%;filter:blur(40px);background:linear-gradient(90deg,#7c3aed,#06b6d4);opacity:0.08;z-index:-1}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      .two-col{grid-template-columns:1fr}
+      nav a{margin-left:10px}
+      .container{padding:0 22px}
+    }
+
+    /* Tiny typing cursor */
+    .typer{display:inline-block;color:transparent;background:linear-gradient(90deg,#8b5cf6,#06b6d4);-webkit-background-clip:text;background-clip:text}
+    .cursor{display:inline-block;width:2px;height:1.05em;background:white;margin-left:6px;vertical-align:middle;opacity:0.9;animation:blink .9s infinite}
+    @keyframes blink{0%,49%{opacity:0.9}50%,100%{opacity:0}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo"><span>NK</span></div>
+        <div>
+          <div style="font-weight:800;">Neeraj Karil</div>
+          <div style="font-size:12px;color:rgba(230,238,248,0.58)">Web Dev • CSE Student</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-left">
+          <h1>Hi, I'm <span class="accent">Neeraj</span> — a <span class="typer" id="role">Student & Web Dev</span><span class="cursor"></span></h1>
+          <div class="tagline">I build clean, responsive websites and small apps. I love elegant UI, minimal code, and subtle motion.</div>
+
+          <div class="hero-cta">
+            <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Hire / Collaborate</button>
+            <a href="#projects" class="btn btn-ghost">See Projects</a>
+          </div>
+
+          <div style="margin-top:20px;color:rgba(230,238,248,0.64);font-size:13px">Tech: HTML • CSS • JavaScript • Node.js • C++</div>
+        </div>
+
+        <aside>
+          <div class="profile-card">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="avatar"><img src="" alt="avatar"/></div>
+              <div>
+                <div style="font-weight:800;font-size:16px">Neeraj Karil</div>
+                <div class="role">Front-end Developer • CSE</div>
+              </div>
+            </div>
+
+            <div class="metrics">
+              <div class="metric"><div style="font-weight:800">5+</div><div style="font-size:12px;color:rgba(230,238,248,0.6)">Projects</div></div>
+            </div>
+
+            <div style="margin-top:12px;color:rgba(230,238,248,0.66);font-size:13px">Available for freelance and internships. Open to learning new stacks.</div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="projects" class="projects">
+        <div class="section-title">
+          <h2 style="font-size:18px">Selected Projects</h2>
+          <div style="color:rgba(230,238,248,0.6)">A few highlights — hover to see details</div>
+        </div>
+
+        <div class="grid">
+
+            <a href="https://adorable-griffin-371509.netlify.app/" target="_blank" style="text-decoration: none; color: inherit;">
+          <article class="card-project card-hover">
+            <div class="card-tag">Web</div>
+            <h3>EventHive — Club Events Hub</h3>
+            <p>Responsive multi-page site with animations, countdowns, and interactive gallery. Built using HTML/CSS/JS.</p>
+          </article>
+          </a>
+
+
+        <a href="https://rajpurpublicschool.netlify.app/" target="_blank" style="text-decoration: none; color: inherit;">
+         <article class="card-project card-hover">
+  <div class="card-tag">School Project</div>
+  <h3>RPS School Management System</h3>
+  <p>A web-based system developed for RPS School to manage student records, attendance, and academic reports. Built with HTML, CSS, JavaScript, and MySQL for streamlined administration.</p>
+</article>
+</a>
+
+<a href="https://kaleidoscopic-eclair-7f6eab.netlify.app/" target="_blank" style="text-decoration: none; color: inherit;">
+          <article class="card-project card-hover">
+            <div class="card-tag">Tool</div>
+            <h3>Campus Bus Tracker (Static)</h3>
+            <p>Interactive campus map with fixed routes and timetable UI — easy to maintain without live GPS.</p>
+          </article>
+          </a>
+
+
+          <a href="https://feel-space.netlify.app/" target="_blank" style="text-decoration: none; color: inherit;">
+          <article class="card-project card-hover">
+            <div class="card-tag">Web</div>
+            <h3>FeelSpace — Mental Health Support</h3>
+            <p>Anonymous journaling, mood tracker, AI support bot (prototype) and save/export features.</p>
+          </article>
+          </a>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="section-title"><h2 style="font-size:18px">About Me</h2></div>
+        <div class="two-col">
+          <div class="about">
+            <p>I'm a 2nd year CSE student who loves front-end development. I enjoy turning ideas into small, useful projects — especially those that help students and communities.</p>
+            <ul style="margin-top:12px;color:rgba(230,238,248,0.68)">
+              <li>Strong basics: HTML, CSS, JS</li>
+              <li>Comfortable with Node.js and Firebase</li>
+              <li>Learning Flutter & app development</li>
+            </ul>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;justify-content:center">
+            <div style="font-size:13px;color:rgba(230,238,248,0.68)"><strong>Location:</strong> India</div>
+            <div style="font-size:13px;color:rgba(230,238,248,0.68)"><strong>Studies:</strong> B.Tech CSE — RGPV</div>
+            <div style="font-size:13px;color:rgba(230,238,248,0.68)"><strong>Interests:</strong> UI/UX, small apps, mental health tech</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" style="margin-top:28px">
+        <div class="section-title"><h2 style="font-size:18px">Contact</h2></div>
+        <div class="two-col">
+          <div>
+            <p style="color:rgba(230,238,248,0.68)">Want to work together? Send a message.</p>
+            <form class="contact" onsubmit="fakeSubmit(event)">
+              <input type="text" placeholder="Your name" required />
+              <input type="email" placeholder="Email" required />
+              <textarea placeholder="Message"></textarea>
+              <div style="display:flex;gap:8px"><button class="btn btn-primary" type="submit">Send Message</button><button class="btn btn-ghost" type="button" onclick="location.href='#projects'">View Work</button></div>
+            </form>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;justify-content:center">
+            <div style="font-size:13px;color:rgba(230,238,248,0.68)"><strong>Email:</strong> neerajkaril50@gmail.com</div>
+            <div style="font-size:13px;color:rgba(230,238,248,0.68)"><strong>LinkedIn:</strong> linkedin.com/in/neerajkaril</div>
+            <div style="font-size:13px;color:rgba(230,238,248,0.68)"><strong>GitHub:</strong>https://github.com/</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <div>© <strong>Neeraj Karil</strong> — Built with ❤️ and CSS.</div>
+        <div style="color:rgba(230,238,248,0.56);font-size:13px">Designed — minimal, responsive, accessible</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Tiny typing effect for role
+    const roles = ['Student', 'Web Developer', 'Front-end Enthusiast', 'Problem Solver'];
+    let ridx = 0, cidx = 0; const el = document.getElementById('role');
+    function typeLoop(){
+      const current = roles[ridx];
+      if(cidx <= current.length){
+        el.textContent = current.slice(0,cidx);
+        cidx++;
+        setTimeout(typeLoop, 80);
+      } else {
+        setTimeout(()=>{cidx=0; ridx=(ridx+1)%roles.length; typeLoop()}, 900);
+      }
+    }
+    typeLoop();
+
+    // Fake submit to avoid backend (you can hook to Netlify/Formspree later)
+    function fakeSubmit(e){
+      e.preventDefault();
+      alert('Thanks! This demo does not send messages. Replace fakeSubmit with your backend or Form handling.');
+    }
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('nav a, .btn-ghost').forEach(a=>{
+      a.addEventListener('click', (ev)=>{
+        ev.preventDefault(); const href = a.getAttribute('href'); if(href && href.startsWith('#')) document.querySelector(href).scrollIntoView({behavior:'smooth'});
+      })
+    });
+  </script>
+</body>
+</html>
